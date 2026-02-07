@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Happy Rose Day ❤️</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: #ffe6eb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Floating hearts background */
+        .heart {
+            position: absolute;
+            color: red;
+            font-size: 14px;
+            animation: floatUp 6s linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+
+            30% {
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: translateY(-10vh);
+                opacity: 0;
+            }
+        }
+
+        /* Button box */
+        .box {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            z-index: 10;
+        }
+
+        button {
+            padding: 15px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            background: #e6005c;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #cc0052;
+        }
+
+        /* Gift section */
+        #gift {
+            display: none;
+            text-align: center;
+            animation: fadeZoom 1.5s ease forwards;
+            z-index: 10;
+        }
+
+        img {
+            width: 300px;
+            max-width: 90%;
+        }
+
+        /* Animated text */
+        .rose-text {
+            font-size: 28px;
+            color: #b3003b;
+            margin-top: 15px;
+            animation: glow 1.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 5px #ff4d6d;
+            }
+
+            to {
+                text-shadow: 0 0 20px #ff1a40;
+            }
+        }
+
+        /* Fade + zoom */
+        @keyframes fadeZoom {
+            from {
+                opacity: 0;
+                transform: scale(0.4);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .message {
+            margin-top: 15px;
+            font-size: 18px;
+            color: #66001f;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Button Box -->
+    <div class="box" id="box">
+        <h2>🌹 A Rose For You 🌹</h2>
+        <button onclick="openGift()">Open Your Gift</button>
+    </div>
+
+    <!-- Gift Content -->
+    <div id="gift">
+        <img src="https://asset.bloomnation.com/c_pad,d_vendor:global:catalog:product:image.png,f_auto,fl_preserve_transparency,q_auto/v1692405612/vendor/8861/catalog/product/2/0/20221204013648_file_638bf9b076f43_638bfbdcbbc62.jpeg"
+            alt="Rose Bouquet">
+        <div class="rose-text">Happy Rose Day ❤️</div>
+        <div class="message">
+            Just like these roses,
+            you fill my life with love, beauty, and happiness 🌹
+            Forever yours 💖
+        </div>
+    </div>
+
+    <script>
+        // Show gift and hide button
+        function openGift() {
+            document.getElementById("box").style.display = "none";
+            document.getElementById("gift").style.display = "block";
+        }
+
+        // Create floating hearts
+        for (let i = 0; i < 30; i++) {
+            let heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerHTML = "❤️";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+            heart.style.fontSize = (Math.random() * 10 + 10) + "px";
+            document.body.appendChild(heart);
+        }
+    </script>
+
+</body>
+
+</html>
